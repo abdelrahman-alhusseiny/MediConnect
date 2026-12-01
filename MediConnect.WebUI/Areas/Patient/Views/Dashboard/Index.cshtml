@@ -1,0 +1,101 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@inject MediConnect.DataAccess.Repository.IRepository.IUnitOfWork UnitOfWork
+
+@{
+    var appUser = await UserManager.GetUserAsync(User);
+    int unreadCount = 0;
+
+    if (appUser != null)
+    {
+        var patient = await UnitOfWork.Patient.GetFirstOrDefaultAsync(p => p.AppUserId == appUser.Id);
+        if (patient != null)
+        {
+            var unread = await UnitOfWork.Notification.GetAllAsync(
+                n => n.PatientId == patient.Id && n.Status == SD.Status_Unreaded);
+            unreadCount = unread.Count();
+        }
+    }
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0"><i class="bi bi-speedometer2"></i> Patient Dashboard</h3>
+        </div>
+        <div class="card-body">
+            <p class="lead">Welcome back, @appUser?.UserName! Here’s a quick overview of your account.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-badge display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">Doctors</h5>
+                    <p class="card-text">Browse and book appointments with available doctors.</p>
+                    <a asp-area="Patient" asp-controller="Booking" asp-action="GetAllDoctors" class="btn btn-outline-primary w-100">
+                        View Doctors
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-calendar-check display-4 text-success"></i>
+                    <h5 class="card-title mt-3">Appointments</h5>
+                    <p class="card-text">Manage your upcoming confirmed appointments.</p>
+                    <a asp-area="Patient" asp-controller="Appointment" asp-action="GetAllAppointments" class="btn btn-outline-success w-100">
+                        My Appointments
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-clock-history display-4 text-warning"></i>
+                    <h5 class="card-title mt-3">History</h5>
+                    <p class="card-text">View your past appointments and payment history.</p>
+                    <a asp-area="Patient" asp-controller="History" asp-action="GetAllAppointments" class="btn btn-outline-warning w-100">
+                        Appointment History
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-bell display-4 text-danger"></i>
+                    <h5 class="card-title mt-3">Notifications</h5>
+                    <p class="card-text">Stay updated with alerts and reminders.</p>
+                    <a asp-area="Patient" asp-controller="Notification" asp-action="GetAllNotifications" class="btn btn-outline-danger w-100">
+                        Notifications
+                        @if (unreadCount > 0)
+                        {
+                            <span class="badge rounded-pill bg-danger ms-2">@unreadCount</span>
+                        }
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-circle display-4 text-secondary"></i>
+                    <h5 class="card-title mt-3">Profile</h5>
+                    <p class="card-text">View and update your personal information.</p>
+                    <a asp-area="Patient" asp-controller="Profile" asp-action="GetProfile" class="btn btn-outline-secondary w-100">
+                        My Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

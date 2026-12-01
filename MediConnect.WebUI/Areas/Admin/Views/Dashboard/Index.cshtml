@@ -1,0 +1,64 @@
+﻿@using MediConnect.Models
+@using MediConnect.DataAccess
+@using MediConnect.Models.Models
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+@inject MediConnect.DataAccess.Repository.IRepository.IUnitOfWork UnitOfWork
+@{
+    var appUser = await UserManager.GetUserAsync(User);
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0"><i class="bi bi-speedometer2"></i> Admin Dashboard</h3>
+        </div>
+        <div class="card-body">
+            <p class="lead">Welcome back, @appUser?.UserName! Manage your system’s patients, doctors, and departments here.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Patients -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-people display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">Patients</h5>
+                    <p class="card-text">View and manage all registered patients.</p>
+                    <a asp-area="Admin" asp-controller="Patient" asp-action="GetAllPatients" class="btn btn-outline-primary w-100">
+                        Manage Patients
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctors -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-badge display-4 text-success"></i>
+                    <h5 class="card-title mt-3">Doctors</h5>
+                    <p class="card-text">View and manage all doctors in the system.</p>
+                    <a asp-area="Admin" asp-controller="Doctor" asp-action="GetAllDoctors" class="btn btn-outline-success w-100">
+                        Manage Doctors
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Departments -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-building display-4 text-warning"></i>
+                    <h5 class="card-title mt-3">Departments</h5>
+                    <p class="card-text">Organize and manage hospital departments.</p>
+                    <a asp-area="Admin" asp-controller="Department" asp-action="GetAllDepartments" class="btn btn-outline-warning w-100">
+                        Manage Departments
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

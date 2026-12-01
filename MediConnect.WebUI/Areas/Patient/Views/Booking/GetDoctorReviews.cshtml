@@ -1,0 +1,114 @@
+﻿@model DoctorReviewListVM
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4>Reviews for Doctor</h4>
+    </div>
+
+    <div class="card-body">
+        @if (Model.DoctorReviews != null && Model.DoctorReviews.Any())
+        {
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var review in Model.DoctorReviews)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@review.PatientImageUrl"
+                                     alt="Patient Image"
+                                     class="rounded-circle shadow-sm me-2"
+                                     style="width:40px; height:40px; object-fit:cover;" />
+                                @review.PatientName
+                            </td>
+                            <td>
+                                @{
+                                    double avgRating = review.DoctorReview.Rating;
+                                }
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= (int)Math.Floor(avgRating))
+                                    {
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    }
+                                    else if (i == (int)Math.Ceiling(avgRating) && (avgRating - Math.Floor(avgRating)) > 0)
+                                    {
+                                        <i class="bi bi-star-half text-warning"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-star text-warning"></i>
+                                    }
+                                }
+                            </td>
+                            <td>@review.DoctorReview.Comment</td>
+                            <td>@review.DoctorReview.CreatedAt.ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">No reviews yet for this doctor.</p>
+        }
+    </div>
+
+    <div class="card-footer text-end">
+        @if (!Model.HasPatientReviewed)
+        {
+            <a asp-area="Patient" asp-controller="Booking" asp-action="CreateDoctorReview"
+               asp-route-doctorId="@Model.DoctorId"
+               asp-route-sourceView="@Model.SourceView"
+               asp-route-searchString="@Model.SearchString"
+               asp-route-departmentId="@Model.DepartmentId"
+               asp-route-currentSort="@Model.CurrentSort"
+               asp-route-currentPage="@Model.CurrentPage"
+               class="btn btn-warning">
+                <i class="bi bi-star"></i> Add Review
+            </a>
+        }
+        else
+        {
+            <a asp-area="Patient" asp-controller="Booking" asp-action="EditDoctorReview"
+               asp-route-doctorId="@Model.DoctorId"
+               asp-route-sourceView="@Model.SourceView"
+               asp-route-searchString="@Model.SearchString"
+               asp-route-departmentId="@Model.DepartmentId"
+               asp-route-currentSort="@Model.CurrentSort"
+               asp-route-currentPage="@Model.CurrentPage"
+               class="btn btn-primary">
+                <i class="bi bi-pencil-square"></i> Edit My Review
+            </a>
+
+            <a asp-area="Patient" asp-controller="Booking" asp-action="DeleteDoctorReview"
+               asp-route-doctorId="@Model.DoctorId"
+               asp-route-sourceView="@Model.SourceView"
+               asp-route-searchString="@Model.SearchString"
+               asp-route-departmentId="@Model.DepartmentId"
+               asp-route-currentSort="@Model.CurrentSort"
+               asp-route-currentPage="@Model.CurrentPage"
+               class="btn btn-danger">
+                <i class="bi bi-trash"></i> Delete My Review
+            </a>
+        }
+
+
+        <a asp-area="Patient" asp-controller="Booking" asp-action="@Model.SourceView"
+           asp-route-doctorId="@Model.DoctorId"
+           asp-route-searchString="@Model.SearchString"
+           asp-route-departmentId="@Model.DepartmentId"
+           asp-route-currentSort="@Model.CurrentSort"
+           asp-route-currentPage="@Model.CurrentPage"
+           class="btn btn-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+    </div>
+</div>

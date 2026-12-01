@@ -1,0 +1,93 @@
+﻿@model DoctorVM
+
+@{
+    ViewData["Title"] = "Doctor Details";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+            <img src="@Model.DisplayImageUrl" alt="Profile Image"
+                 class="rounded-circle shadow-sm mb-3"
+                 style="width:200px; height:200px; object-fit:cover;" />
+
+        <h2 class="fw-bold">
+            <i class="bi bi-person-circle"></i> @Model.Doctor.FullName
+        </h2>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-4"><i class="bi bi-envelope"></i> Email</dt>
+                <dd class="col-sm-8">@Model.AppUserEmail</dd>
+
+                <dt class="col-sm-4"><i class="bi bi-telephone"></i> Phone Number</dt>
+                <dd class="col-sm-8">@Model.Doctor.PhoneNumber</dd>
+
+                <dt class="col-sm-4"><i class="bi bi-gender-ambiguous"></i> Gender</dt>
+                <dd class="col-sm-8">@Model.Doctor.Gender</dd>
+
+                <dt class="col-sm-4"><i class="bi bi-calendar"></i> Age</dt>
+                <dd class="col-sm-8">@Model.Age</dd>
+
+                <dt class="col-sm-4"><i class="bi bi-building"></i> Department</dt>
+                <dd class="col-sm-8">@Model.DepartmentName</dd>
+
+                <dt class="col-sm-4"><i class="bi bi-info-circle"></i> Department Description</dt>
+                <dd class="col-sm-8">@Model.DepartmentDescription</dd>
+
+                <dt class="col-sm-4"><i class="bi bi-file-earmark-text"></i> About Me</dt>
+                <dd class="col-sm-8">@Model.Doctor.AboutMe</dd>
+
+                <dt class="col-sm-4"><i class="bi bi-star"></i> Rating</dt>
+                <dd class="col-sm-8">
+                    @{
+                        double avgRating = Model.AverageRating ?? 0;
+                    }
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= (int)Math.Floor(avgRating))
+                        {
+                            <i class="bi bi-star-fill text-warning"></i>
+                        }
+                        else if (i == (int)Math.Ceiling(avgRating) && (avgRating - Math.Floor(avgRating)) > 0)
+                        {
+                            <i class="bi bi-star-half text-warning"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-star text-warning"></i>
+                        }
+                    }
+                    <span class="text-muted">(@avgRating.ToString("0.0"))</span>
+                </dd>
+            </dl>
+        </div>
+
+        <div class="card-footer text-end">
+            <a asp-area="Patient" asp-controller="Booking" asp-action="GetAllDoctors"
+               asp-route-searchString="@Model.SearchString"
+               asp-route-departmentId="@Model.DepartmentId"
+               asp-route-currentSort="@Model.CurrentSort"
+               asp-route-currentPage="@Model.CurrentPage"
+               class="btn btn-secondary me-2">
+                <i class="bi bi-arrow-left-circle"></i> Back to List
+            </a>
+            <a asp-area="Patient" asp-controller="Booking" asp-action="GetDoctorReviews"
+               asp-route-doctorId="@Model.Doctor.Id"
+               asp-route-sourceView="@Model.SourceView"
+               asp-route-searchString="@Model.SearchString"
+               asp-route-departmentId="@Model.DepartmentId"
+               asp-route-currentSort="@Model.CurrentSort"
+               asp-route-currentPage="@Model.CurrentPage"
+               class="btn btn-warning">
+                <i class="bi bi-star"></i> Doctor Reviews 
+            </a>
+            <a asp-area="Patient" asp-controller="Booking" asp-action="GetDoctorClinics"
+               asp-route-doctorId="@Model.Doctor.Id"
+               class="btn btn-info">
+                <i class="bi bi-hospital"></i> View Clinics
+            </a>
+        </div>
+    </div>
+</div>

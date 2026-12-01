@@ -1,0 +1,73 @@
+﻿@model ClinicVM
+
+@{
+	ViewData["Title"] = "Edit Clinic";
+}
+
+<div class="container py-4">
+	<h2 class="mb-4">
+		<i class="bi bi-pencil-square"></i> Edit Clinic
+	</h2>
+
+	<form asp-area="Doctor" asp-controller="Clinic" asp-action="EditClinic" method="post"
+		  class="card shadow-sm p-4">
+		<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+		<input asp-for="Clinic.Id" type="hidden" />
+		<input asp-for="Clinic.DoctorId" type="hidden" /> 
+		<input asp-for="SourceView" type="hidden" /> 
+		<input asp-for="SearchString" type="hidden" />
+		<input asp-for="CurrentSort" type="hidden" />
+		<input asp-for="CurrentPage" type="hidden" />
+
+		<div class="mb-3">
+			<label asp-for="Clinic.Name" class="form-label">
+				<i class="bi bi-tag"></i> Clinic Name
+			</label>
+			<input asp-for="Clinic.Name" class="form-control" />
+			<span asp-validation-for="Clinic.Name" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="Clinic.Address" class="form-label">
+				<i class="bi bi-geo-alt"></i> Clinic Address
+			</label>
+			<input asp-for="Clinic.Address" class="form-control" />
+			<span asp-validation-for="Clinic.Address" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="Clinic.PhoneNumber" class="form-label">
+				<i class="bi bi-phone"></i> Clinic Phone Number
+			</label>
+			<input asp-for="Clinic.PhoneNumber" class="form-control" />
+			<span asp-validation-for="Clinic.PhoneNumber" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="Clinic.ConsultationPrice" class="form-label>
+				<i class="bi bi-currency-exchange"></i> Consultation Price
+			</label>
+			<input asp-for="Clinic.ConsultationPrice" class="form-control" />
+			<span asp-validation-for="Clinic.ConsultationPrice" class="text-danger"></span>
+		</div>
+
+		<div class="d-flex justify-content-between mt-4">
+			<button type="submit" class="btn btn-warning">
+				<i class="bi bi-save"></i> Save Changes
+			</button>
+			<a asp-area="Doctor" asp-controller="Clinic" asp-action="@Model.SourceView"
+			   asp-route-id="@Model.Clinic.Id"
+			   asp-route-searchString="@Model.SearchString"
+			   asp-route-currentSort="@Model.CurrentSort"
+			   asp-route-currentPage="@Model.CurrentPage"
+			   class="btn btn-secondary">
+				<i class="bi bi-x-circle"></i> Cancel
+			</a>
+		</div>
+	</form>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

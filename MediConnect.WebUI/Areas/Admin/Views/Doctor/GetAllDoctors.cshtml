@@ -1,0 +1,233 @@
+﻿@model DoctorListVM
+
+@{
+	ViewData["Title"] = "Doctor List";
+}
+
+<div class="container py-4">
+	<div class="d-flex justify-content-between align-items-center mb-3">
+		<h2>
+			<i class="bi bi-people"></i> Doctor List
+		</h2>
+		<a asp-area="Admin" asp-controller="Doctor" asp-action="RegisterDoctor"
+		   asp-route-searchString="@Model.SearchString"
+		   asp-route-lockoutStatus="@Model.LockoutStatus"
+		   asp-route-currentSort="@Model.CurrentSort"
+		   asp-route-currentPage="@Model.CurrentPage"
+		   class="btn btn-primary">
+			<i class="bi bi-plus-circle"></i> Register New Doctor
+		</a>
+	</div>
+
+	<form asp-area="Admin" asp-controller="Doctor" asp-action="GetAllDoctors" method="get"
+		  class="row g-2 mb-3">
+		<input type="hidden" name="currentSort" value="@Model.CurrentSort" />
+		<input type="hidden" name="currentPage" value="1" />
+
+		<div class="col-md-4">
+			<input type="text"
+				   name="searchString"
+				   value="@Model.SearchString"
+				   class="form-control"
+				   placeholder="Search doctors..." />
+		</div>
+
+		<div class="col-md-3">
+			<select name="lockoutStatus"
+					asp-items="Model.LockoutStatusList"
+					class="form-select"
+					onchange="this.form.submit()">
+				<option value="">All Accounts</option>
+			</select>
+		</div>
+
+		<div class="col-md-2 d-flex">
+			<a asp-area="Admin" asp-controller="Doctor" asp-action="GetAllDoctors"
+			   class="btn btn-outline-secondary">
+				<i class="bi bi-arrow-counterclockwise"></i> Reset
+			</a>
+		</div>
+	</form>
+
+	<div class="mb-3">
+		<span class="me-2 fw-bold">Sort by:</span>
+		<a asp-area="Admin" asp-controller="Doctor" asp-action="GetAllDoctors"
+		   asp-route-currentSort="@Model.NameSort"
+		   asp-route-searchString="@Model.SearchString"
+		   asp-route-lockoutStatus="@Model.LockoutStatus"
+		   asp-route-currentPage="@Model.CurrentPage"
+		   class="btn btn-sm btn-outline-secondary me-1">
+			Name
+			@if (Model.CurrentSort == "name")
+			{
+				<i class="bi bi-caret-up-fill"></i>
+			}
+			else if (Model.CurrentSort == "name_desc")
+			{
+				<i class="bi bi-caret-down-fill"></i>
+			}
+		</a>
+
+		<a asp-area="Admin" asp-controller="Doctor" asp-action="GetAllDoctors"
+		   asp-route-currentSort="@Model.CreatedAtSort"
+		   asp-route-searchString="@Model.SearchString"
+		   asp-route-lockoutStatus="@Model.LockoutStatus"
+		   asp-route-currentPage="@Model.CurrentPage"
+		   class="btn btn-sm btn-outline-secondary">
+			Created At
+			@if (Model.CurrentSort == "created")
+			{
+				<i class="bi bi-caret-up-fill"></i>
+			}
+			else if (Model.CurrentSort == "created_desc")
+			{
+				<i class="bi bi-caret-down-fill"></i>
+			}
+		</a>
+	</div>
+
+	@if (!Model.Doctors.Any())
+	{
+		<div class="alert alert-warning">
+			<i class="bi bi-exclamation-triangle"></i> No doctors available.
+		</div>
+	}
+	else
+	{
+		<div class="table-responsive">
+			<table class="table table-hover table-bordered align-middle">
+				<thead class="table-dark">
+					<tr>
+						<th><i class="bi bi-image"></i> Image</th>
+						<th><i class="bi bi-person"></i> Full Name</th>
+						<th><i class="bi bi-envelope"></i> Email</th>
+						<th><i class="bi bi-lock"></i> Lockout Status</th>
+						<th><i class="bi bi-clock-history"></i> Created At</th>
+						<th><i class="bi bi-gear"></i> Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model.Doctors)
+					{
+						<tr>
+							<td>
+								<img src="@item.DisplayImageUrl"
+									 alt="Doctor Image"
+									 style="width:80px; height:70px; object-fit:cover;" />
+							</td>
+							<td>@item.Doctor.FullName</td>
+							<td>@item.AppUserEmail</td>
+							<td>@item.AppUserLockoutStatus</td>
+							<td>@item.Doctor.CreatedAt.ToString("yyyy-MM-dd")</td>
+							<td>
+								<a asp-area="Admin" asp-controller="Doctor"
+								   asp-action="GetDoctor" asp-route-id="@item.Doctor.Id"
+								   asp-route-searchString="@Model.SearchString"
+								   asp-route-lockoutStatus="@Model.LockoutStatus"
+								   asp-route-currentSort="@Model.CurrentSort"
+								   asp-route-currentPage="@Model.CurrentPage"
+								   class="btn btn-sm btn-info me-1">
+									<i class="bi bi-eye"></i> Details
+								</a>
+								<form asp-area="Admin" asp-controller="Doctor" asp-action="ToggleDoctorLock" method="post" class="d-inline">
+									<input type="hidden" name="Doctor.id" value="@item.Doctor.Id" />
+									<input type="hidden" name="sourceView" value="@Model.SourceView" />
+									<input type="hidden" name="searchString" value="@Model.SearchString" />
+									<input type="hidden" name="lockoutStatus" value="@Model.LockoutStatus" />
+									<input type="hidden" name="currentSort" value="@Model.CurrentSort" />
+									<input type="hidden" name="currentPage" value="@Model.CurrentPage" />
+
+									@if (item.AppUserLockoutStatus == "Locked")
+									{
+										<button type="submit" class="btn btn-sm btn-success">
+											<i class="bi bi-unlock-fill"></i> Unlock
+										</button>
+									}
+									else
+									{
+										<button type="submit" class="btn btn-sm btn-secondary">
+											<i class="bi bi-lock-fill"></i> Lock
+										</button>
+									}
+								</form>
+								<a asp-area="Admin" asp-controller="Doctor"
+								   asp-action="ResetDoctorPassword" asp-route-id="@item.Doctor.Id"
+								   asp-route-sourceView="@Model.SourceView"
+								   asp-route-searchString="@Model.SearchString"
+								   asp-route-lockoutStatus="@Model.LockoutStatus"
+								   asp-route-currentSort="@Model.CurrentSort"
+								   asp-route-currentPage="@Model.CurrentPage"
+								   class="btn btn-sm btn-primary me-1">
+									<i class="bi bi-key"></i> Reset Password
+								</a>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+
+		<nav aria-label="Page navigation">
+			<ul class="pagination justify-content-between">
+				@if (Model.CurrentPage > 1)
+				{
+					<li class="page-item">
+						<a asp-area="Admin" asp-controller="Doctor" asp-action="GetAllDoctors"
+						   asp-route-currentPage="@(Model.CurrentPage - 1)"
+						   asp-route-searchString="@Model.SearchString"
+						   asp-route-lockoutStatus="@Model.LockoutStatus"
+						   asp-route-currentSort="@Model.CurrentSort"
+						   class="page-link">
+							Previous
+						</a>
+					</li>
+				}
+				else
+				{
+					<li class="page-item disabled">
+						<span class="page-link">Previous</span>
+					</li>
+				}
+
+				<li class="page-item flex-grow-1 d-flex justify-content-center">
+					<ul class="pagination mb-0">
+						@for (int i = 1; i <= Model.TotalPages; i++)
+						{
+							<li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+								<a asp-area="Admin" asp-controller="Doctor"
+								   asp-action="GetAllDoctors"
+								   asp-route-currentPage="@i"
+								   asp-route-searchString="@Model.SearchString"
+								   asp-route-lockoutStatus="@Model.LockoutStatus"
+								   asp-route-currentSort="@Model.CurrentSort"
+								   class="page-link">
+									@i
+								</a>
+							</li>
+						}
+					</ul>
+				</li>
+
+				@if (Model.CurrentPage < Model.TotalPages)
+				{
+					<li class="page-item">
+						<a asp-area="Admin" asp-controller="Doctor" asp-action="GetAllDoctors"
+						   asp-route-currentPage="@(Model.CurrentPage + 1)"
+						   asp-route-searchString="@Model.SearchString"
+						   asp-route-lockoutStatus="@Model.LockoutStatus"
+						   asp-route-currentSort="@Model.CurrentSort"
+						   class="page-link">
+							Next
+						</a>
+					</li>
+				}
+				else
+				{
+					<li class="page-item disabled">
+						<span class="page-link">Next</span>
+					</li>
+				}
+			</ul>
+		</nav>
+	}
+</div>

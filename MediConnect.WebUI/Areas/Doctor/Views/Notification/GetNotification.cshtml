@@ -1,0 +1,60 @@
+﻿@model NotificationVM
+
+@{
+	ViewData["Title"] = "Notification Details";
+}
+
+<div class="container py-4">
+	<h2 class="mb-4">
+		<i class="bi bi-info-circle"></i> Notification Details
+	</h2>
+
+	<div class="card shadow-sm">
+		<div class="card-body">
+			<dl class="row">
+				<dt class="col-sm-3"><i class="bi bi-tag"></i> Title</dt>
+				<dd class="col-sm-9">@Model.Notification.Title</dd>
+
+				<dt class="col-sm-3"><i class="bi bi-chat-text"></i> Message</dt>
+				<dd class="col-sm-9">@Model.Notification.Message</dd>
+
+				<dt class="col-sm-3"><i class="bi bi-info-circle"></i> Type</dt>
+				<dd class="col-sm-9">@Model.Notification.Type</dd>
+
+				<dt class="col-sm-3"><i class="bi bi-clock"></i> Created At</dt>
+				<dd class="col-sm-9">@Model.Notification.CreatedAt.ToString("yyyy-MM-dd")</dd>
+
+				<dt class="col-sm-3"><i class="bi bi-bell"></i> Status</dt>
+				<dd class="col-sm-9">
+					<span class="badge @(Model.Notification.Status == SD.Status_Unreaded ? "bg-warning text-dark"
+											 		   : Model.Notification.Status == SD.Status_Readed ? "bg-success"
+										   		   : "bg-secondary")">
+						@Model.Notification.Status
+					</span>
+				</dd>
+			</dl>
+		</div>
+	</div>
+
+	<div class="mt-4">
+		<a asp-area="Doctor" asp-controller="Notification" asp-action="GetAllNotifications"
+		   asp-route-searchString="@Model.SearchString"
+		   asp-route-typeStatus="@Model.TypeStatus"
+		   asp-route-currentSort="@Model.CurrentSort"
+		   asp-route-currentPage="@Model.CurrentPage"
+		   class="btn btn-secondary me-2">
+			<i class="bi bi-arrow-left-circle"></i> Back to List
+		</a>
+		<form asp-area="Doctor" asp-controller="Notification" asp-action="DiscardNotification" method="post" class="d-inline">
+			<input asp-for="Notification.Id" type="hidden" />
+			<input asp-for="SearchString" type="hidden" />
+			<input asp-for="TypeStatus" type="hidden" />
+			<input asp-for="CurrentSort" type="hidden" />
+			<input asp-for="CurrentPage" type="hidden" />
+			@Html.AntiForgeryToken()
+			<button type="submit" class="btn btn-sm btn-danger">
+				<i class="bi bi-x-circle"></i> Discard
+			</button>
+		</form>
+	</div>
+</div>

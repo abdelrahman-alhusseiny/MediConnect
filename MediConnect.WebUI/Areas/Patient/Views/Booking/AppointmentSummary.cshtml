@@ -1,0 +1,86 @@
+﻿@model AppointmentSummaryVM
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="row g-0">
+            <!-- Doctor Section (Left) -->
+            <div class="col-md-4 bg-light text-center p-4 border-end">
+                <img src="@Model.DoctorDisplayImageUrl" alt="Doctor Image"
+                     class="img-fluid rounded-circle border shadow-sm mb-3"
+                     style="max-height:180px;" />
+                <h4 class="fw-bold text-primary">@Model.DoctorName</h4>
+                <p class="mb-1"><i class="bi bi-person"></i> Age: @Model.DoctorAge</p>
+                <p class="mb-1"><i class="bi bi-hospital"></i> Department: @Model.DepartmentName</p>
+                <small class="text-muted">@Model.DoctorAboutMe</small>
+            </div>
+
+            <!-- Right Side: Clinic, Schedule, Patient -->
+            <div class="col-md-8 p-4">
+                <!-- Clinic Section -->
+                <h4 class="fw-bold text-success mb-3">
+                    <i class="bi bi-building"></i> @Model.ClinicName
+                </h4>
+                <p><i class="bi bi-geo-alt"></i> @Model.ClinicAddress</p>
+                <p><i class="bi bi-telephone"></i> @Model.ClinicPhoneNumber</p>
+                <p>
+                    <i class="bi bi-cash"></i> Consultation Price:
+                    <span class="badge bg-success fs-6">@Model.ConsultationPrice.ToString("C")</span>
+                </p>
+
+                <hr />
+
+                <!-- Schedule Section -->
+                <h5 class="fw-bold text-secondary mb-3">Schedule Details</h5>
+                <p><i class="bi bi-calendar-week"></i> Day: <span class="badge bg-primary">@Model.ScheduleDayOfWeek</span></p>
+                <p>
+                    <i class="bi bi-clock"></i>
+                    @DateTime.Today.Add(@Model.ScheduleStartTime).ToString("hh:mm tt") -
+                    @DateTime.Today.Add(@Model.ScheduleEndTime).ToString("hh:mm tt")
+                </p>
+                <p><i class="bi bi-hourglass-split"></i> Duration: @Model.AppointmentDuration minutes</p>
+                <p><i class="bi bi-sticky"></i> Notes: @Model.ScheduleNotes</p>
+
+                <hr />
+
+                <!-- Patient Section -->
+                <h5 class="fw-bold text-info mb-3">Patient Information</h5>
+                <img src="@Model.PatientDisplayImageUrl" alt="Patient Image"
+                     class="img-fluid rounded-circle border shadow-sm mb-3"
+                     style="max-height:120px;" />
+                <p><i class="bi bi-person"></i> Name: @Model.PatientName</p>
+                <p><i class="bi bi-telephone"></i> Phone: @Model.PatientPhoneNumber</p>
+                <p><i class="bi bi-geo-alt"></i> Address: @Model.PatientAddress</p>
+                <p><i class="bi bi-gender-ambiguous"></i> Gender: @Model.PatientGender</p>
+                <p><i class="bi bi-calendar"></i> Age: @Model.PatientAge</p>
+            </div>
+        </div>
+
+        <hr />
+
+        <!-- Buttons -->
+        <div class="card-body d-flex justify-content-between p-4">
+            <a asp-action="BookAppointment" asp-controller="Booking" asp-area="Patient"
+               asp-route-doctorId="@Model.DoctorId"
+               asp-route-clinicId="@Model.ClinicId"
+               asp-route-scheduleId="@Model.ScheduleId"
+               class="btn btn-success">
+                <i class="bi bi-check-circle"></i> Continue with My Info
+            </a>
+
+            <a asp-action="BookForOther" asp-controller="Booking" asp-area="Patient"
+               asp-route-doctorId="@Model.DoctorId"
+               asp-route-clinicId="@Model.ClinicId"
+               asp-route-scheduleId="@Model.ScheduleId"
+               class="btn btn-warning">
+                <i class="bi bi-person-plus"></i> Book for Someone Else
+            </a>
+
+            <a asp-action="GetClinicSchedules" asp-controller="Booking" asp-area="Patient"
+               asp-route-doctorId="@Model.DoctorId"
+               asp-route-clinicId="@Model.ClinicId"
+               class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Schedules
+            </a>
+        </div>
+    </div>
+</div>

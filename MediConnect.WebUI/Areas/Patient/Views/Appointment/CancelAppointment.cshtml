@@ -1,0 +1,92 @@
+﻿@model AppointmentVM
+
+<div class="container mt-4">
+	<div class="row">
+		<div class="col-md-4 text-center">
+			<img src="@Model.DoctorDisplayImageUrl" alt="Doctor Image"
+				 class="img-fluid rounded-circle shadow-sm" style="max-height:200px;" />
+			<h5 class="mt-3 fw-bold text-primary">@Model.DoctorName</h5>
+			<p class="mb-1"><i class="bi bi-person"></i> Age: @Model.DoctorAge</p>
+			<p class="mb-1"><i class="bi bi-hospital"></i> Department: @Model.DepartmentName</p>
+			<small class="text-muted">@Model.DoctorAboutMe</small>
+		</div>
+
+		<div class="col-md-8">
+			<div class="alert alert-danger fw-bold" role="alert">
+				<i class="bi bi-exclamation-triangle"></i>
+				You are about to cancel this appointment, and this permanent action cannot be undone—please review the details carefully before confirming.
+			</div>
+
+			<h4 class="fw-bold text-success mb-3">
+				<i class="bi bi-building"></i> @Model.ClinicName
+			</h4>
+			<p><i class="bi bi-geo-alt"></i> Address: @Model.ClinicAddress</p>
+			<p><i class="bi bi-telephone"></i> Phone: @Model.ClinicPhoneNumber</p>
+			<p><i class="bi bi-cash"></i> Price: @Model.ConsultationPrice?.ToString("C")</p>
+
+			<hr />
+			<h5 class="fw-bold text-secondary mb-3">Appointment Details</h5>
+			<p><i class="bi bi-calendar"></i> Day: @Model.ScheduleDayOfWeek</p>
+			<p><i class="bi bi-calendar-date"></i> Date: @Model.Appointment.AppointmentDate.ToString("dd/MM/yyyy")</p>
+			<p><i class="bi bi-clock"></i> Time: @DateTime.Today.Add(Model.Appointment.AppointmentTime).ToString("hh:mm tt")</p>
+			<p><i class="bi bi-hourglass-split"></i> Duration: @Model.AppointmentDuration minutes</p>
+			<p><i class="bi bi-sticky"></i> Notes: @Model.ScheduleNotes</p>
+			<p>
+				<i class="bi bi-check-circle"></i> Status:
+				<span class="badge
+                    @(Model.Appointment.Status == "Pending" ? "bg-warning text-dark" :
+								  Model.Appointment.Status == "Confirmed" ? "bg-info text-dark" :
+								  Model.Appointment.Status == "Completed" ? "bg-success" :
+								  Model.Appointment.Status == "Cancelled" ? "bg-danger" : "bg-secondary")">
+					@Model.Appointment.Status
+				</span>
+			</p>
+			<p><i class="bi bi-clock-history"></i> Created At: @Model.Appointment.CreatedAt.ToString("dd/MM/yyyy hh:mm tt")</p>
+
+			<hr />
+			<h5 class="fw-bold text-info mb-3">Patient Information</h5>
+			<img src="@Model.PatientDisplayImageUrl" alt="Patient Image"
+				 class="img-fluid rounded-circle border shadow-sm mb-3"
+				 style="max-height:120px;" />
+			<p><i class="bi bi-person"></i> Name: @Model.Appointment.PatientName</p>
+			<p><i class="bi bi-telephone"></i> Phone: @Model.Appointment.PatientPhoneNumber</p>
+			<p><i class="bi bi-house"></i> Address: @Model.Appointment.PatientAddress</p>
+			<p><i class="bi bi-gender-ambiguous"></i> Gender: @Model.Appointment.PatientGender</p>
+			<p><i class="bi bi-cake"></i> Age: @Model.Appointment.PatientAge</p>
+			<p><i class="bi bi-journal-medical"></i> Reason: @Model.Appointment.ReasonForVisit</p>
+
+			<hr />
+			<p><i class="bi bi-wallet2"></i> Payment Method: @Model.Appointment.PaymentMethod</p>
+
+			<form asp-area="Patient" asp-controller="Appointment" asp-action="CancelAppointment" method="post">
+				@Html.AntiForgeryToken()
+
+				<input type="hidden" asp-for="Appointment.Id" />
+				<input type="hidden" asp-for="SearchString" />
+				<input type="hidden" asp-for="DayOfWeek" />
+				<input type="hidden" asp-for="CurrentSort" />
+				<input type="hidden" asp-for="CurrentPage" />
+
+				<div class="d-flex justify-content-between mt-4">
+					<button type="submit" class="btn btn-danger">
+						<i class="bi bi-x-circle"></i> Confirm Cancel Appointment
+					</button>
+
+					<a asp-area="Patient" asp-controller="Appointment" asp-action="@Model.SourceView"
+					   asp-route-id="@Model.Appointment.Id"
+					   asp-route-searchString="@Model.SearchString"
+					   asp-route-dayOfWeek="@Model.DayOfWeek"
+					   asp-route-currentSort="@Model.CurrentSort"
+					   asp-route-currentPage="@Model.CurrentPage"
+					   class="btn btn-secondary">
+						<i class="bi bi-arrow-left"></i> Cancel
+					</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,107 @@
+﻿@model DoctorReviewListVM
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4><i class="bi bi-chat-square-text"></i> Patient Reviews</h4>
+    </div>
+
+    <div class="card-body">
+        <div class="mb-4">
+            <h5>Average Rating: 
+                @if (Model.AverageRating > 0)
+                {
+                    <span class="ms-2">
+                        @{
+                            double avgRating = Model.AverageRating;
+                        }
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= (int)Math.Floor(avgRating))
+                            {
+                                <i class="bi bi-star-fill text-warning"></i>
+                            }
+                            else if (i == (int)Math.Ceiling(avgRating) && (avgRating - Math.Floor(avgRating)) > 0)
+                            {
+                                <i class="bi bi-star-half text-warning"></i>
+                            }
+                            else
+                            {
+                                <i class="bi bi-star text-warning"></i>
+                            }
+                        }
+                    </span>
+                }
+                else
+                {
+                    <span class="text-muted">No reviews yet</span>
+                }
+            </h5>
+        </div>
+
+        @if (Model.DoctorReviews != null && Model.DoctorReviews.Any())
+        {
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var review in Model.DoctorReviews)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@review.PatientImageUrl"
+                                     alt="Patient Image"
+                                     class="rounded-circle shadow-sm me-2"
+                                     style="width:40px; height:40px; object-fit:cover;" />
+                                @review.PatientName
+                            </td>
+
+                            <td>
+                                @{
+                                    double rating = review.DoctorReview.Rating;
+                                }
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= (int)Math.Floor(rating))
+                                    {
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    }
+                                    else if (i == (int)Math.Ceiling(rating) && (rating - Math.Floor(rating)) > 0)
+                                    {
+                                        <i class="bi bi-star-half text-warning"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-star text-warning"></i>
+                                    }
+                                }
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrEmpty(review.DoctorReview.Comment))
+                                {
+                                    @review.DoctorReview.Comment
+                                }
+                                else
+                                {
+                                    <span class="text-muted fst-italic">No comment provided</span>
+                                }
+                            </td>
+
+                            <td>@review.DoctorReview.CreatedAt.ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">No reviews have been submitted yet.</p>
+        }
+    </div>
+</div>

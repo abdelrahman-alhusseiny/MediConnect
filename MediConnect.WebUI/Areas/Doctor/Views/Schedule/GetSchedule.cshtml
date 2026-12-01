@@ -1,0 +1,73 @@
+﻿@model ScheduleVM
+
+@{
+    ViewData["Title"] = "Schedule Details";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">
+        <i class="bi bi-info-circle"></i> Schedule Details
+    </h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3"><i class="bi bi-hospital"></i> Clinic</dt>
+                <dd class="col-sm-9">@Model.ClinicName</dd>
+
+                <dt class="col-sm-3"><i class="bi bi-calendar-week"></i> Day Of Week</dt>
+                <dd class="col-sm-9">@Model.Schedule.DayOfWeek</dd>
+
+                <dt class="col-sm-3"><i class="bi bi-clock"></i> Start Time</dt>
+                <dd class="col-sm-9">@DateTime.Today.Add(Model.Schedule.StartTime).ToString("hh:mm tt")</dd>
+
+                <dt class="col-sm-3"><i class="bi bi-clock-fill"></i> End Time</dt>
+                <dd class="col-sm-9">@DateTime.Today.Add(Model.Schedule.EndTime).ToString("hh:mm tt")</dd>
+
+
+                <dt class="col-sm-3"><i class="bi bi-hourglass-split"></i> Appointment Duration</dt>
+                <dd class="col-sm-9">@Model.Schedule.AppointmentDuration minutes</dd>
+
+                <dt class="col-sm-3"><i class="bi bi-people"></i> Max Patients Per Day</dt>
+                <dd class="col-sm-9">@Model.Schedule.MaxPatientsPerDay</dd>
+
+                <dt class="col-sm-3"><i class="bi bi-sticky"></i> Notes</dt>
+                <dd class="col-sm-9">@Model.DisplayNotes</dd>
+
+                <dt class="col-sm-3"><i class="bi bi-clock-history"></i> Created At</dt>
+                <dd class="col-sm-9">@Model.Schedule.CreatedAt.ToString("yyyy-MM-dd")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-area="Doctor" asp-controller="Schedule" asp-action="GetAllSchedules"
+           asp-route-clinicId="@Model.ClinicId"
+           asp-route-dayOfWeek="@Model.DayOfWeek"
+           asp-route-currentSort="@Model.CurrentSort"
+           asp-route-currentPage="@Model.CurrentPage" 
+           class="btn btn-secondary me-2">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+        <a asp-area="Doctor" asp-controller="Schedule" asp-action="EditSchedule"
+           asp-route-id="@Model.Schedule.Id" 
+           asp-route-clinicId="@Model.ClinicId"
+           asp-route-dayOfWeek="@Model.DayOfWeek"
+           asp-route-sourceView="@Model.SourceView"
+           asp-route-currentSort="@Model.CurrentSort"
+           asp-route-currentPage="@Model.CurrentPage"
+           class="btn btn-warning me-2">
+            <i class="bi bi-pencil-square"></i> Edit
+        </a>
+        <a asp-area="Doctor" asp-controller="Schedule" asp-action="DeleteSchedule"
+           asp-route-id="@Model.Schedule.Id" 
+           asp-route-clinicId="@Model.ClinicId"
+           asp-route-dayOfWeek="@Model.DayOfWeek"
+           asp-route-sourceView="@Model.SourceView"
+           asp-route-currentSort="@Model.CurrentSort"
+           asp-route-currentPage="@Model.CurrentPage"
+           class="btn btn-danger">
+            <i class="bi bi-trash"></i> Delete
+        </a>
+    </div>
+</div>

@@ -1,0 +1,211 @@
+﻿
+<header>
+	<nav class="navbar navbar-expand-sm navbar-dark bg-black border-bottom box-shadow mb-3">
+		<div class="container-fluid">
+			<a class="navbar-brand" asp-area="" asp-controller="Home"
+			   asp-action="Index">
+				MediConnect
+			</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+					data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+					aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="navbar-collapse collapse d-sm-inline-flex
+			   justify-content-between">
+
+				<ul class="navbar-nav flex-grow-1">
+					@if (!User.Identity.IsAuthenticated)
+					{
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="" asp-controller="Home"
+							   asp-action="Index">
+								<i class="bi bi-house"></i> Home
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="" asp-controller="Home"
+							   asp-action="Privacy">
+								<i class="bi bi-shield"></i> Privacy
+							</a>
+						</li>
+					}
+					@if (User.IsInRole(SD.Role_Admin))
+					{
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Admin"
+							   asp-controller="Dashboard" asp-action="Index">
+								<i class="bi bi-speedometer2"></i> Dashboard
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Admin"
+							   asp-controller="Patient" asp-action="GetAllPatients">
+								<i class="bi bi-people"></i> Patients
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Admin"
+							   asp-controller="Doctor" asp-action="GetAllDoctors">
+								<i class="bi bi-person-badge"></i> Doctors
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Admin"
+							   asp-controller="Department" asp-action="GetAllDepartments">
+								<i class="bi bi-building"></i> Departments
+							</a>
+						</li>
+					}
+
+					@if (User.IsInRole(SD.Role_Patient))
+					{
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Patient"
+							   asp-controller="Dashboard" asp-action="Index">
+								<i class="bi bi-speedometer2"></i> Dashboard
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Patient"
+							   asp-controller="Booking" asp-action="GetAllDoctors">
+								<i class="bi bi-person-badge"></i> Doctors
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Patient"
+							   asp-controller="Appointment" asp-action="GetAllAppointments">
+								<i class="bi bi-calendar-check"></i> Appointments
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Patient"
+							   asp-controller="History" asp-action="GetAllAppointments">
+								<i class="bi bi-clock-history"></i> History
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Patient"
+							   asp-controller="Notification" asp-action="GetAllNotifications">
+								<i class="bi bi-bell"></i> Notifications @await Component.InvokeAsync("NotificationCount")
+							</a>
+						</li>
+					}
+
+					@if (User.IsInRole(SD.Role_Doctor))
+					{
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Doctor"
+							   asp-controller="Dashboard" asp-action="Index">
+								<i class="bi bi-speedometer2"></i> Dashboard
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Doctor"
+							   asp-controller="Clinic" asp-action="GetAllClinics">
+								<i class="bi bi-hospital"></i> Clinics
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Doctor"
+							   asp-controller="Schedule" asp-action="GetAllSchedules">
+								<i class="bi bi-calendar-week"></i> Schedules
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Doctor"
+							   asp-controller="Appointment" asp-action="GetAllAppointments">
+								<i class="bi bi-calendar-check"></i> Appointments
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Doctor"
+							   asp-controller="History" asp-action="GetAllAppointments">
+								<i class="bi bi-clock-history"></i> History
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Doctor"
+							   asp-controller="Review" asp-action="GetAllReviews">
+								<i class="bi bi-chat-square-text"></i> Reviews
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Doctor"
+							   asp-controller="Notification" asp-action="GetAllNotifications">
+								<i class="bi bi-bell"></i> Notifications @await Component.InvokeAsync("NotificationCount")
+							</a>
+						</li>
+					}
+				</ul>
+
+				<ul class="navbar-nav ms-auto align-items-center">
+					@if (!User.Identity.IsAuthenticated)
+					{
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Identity"
+							   asp-controller="Account" asp-action="ChooseRole">
+								<i class="bi bi-person-plus"></i> Register
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Identity"
+							   asp-controller="Account" asp-action="Login">
+								<i class="bi bi-box-arrow-in-right"></i> Login
+							</a>
+						</li>
+					}
+
+					@if (User.IsInRole(SD.Role_Patient))
+					{
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Patient"
+							   asp-controller="Profile" asp-action="GetProfile">
+								<i class="bi bi-person-circle"></i> Profile
+							</a>
+						</li>
+					}
+
+					@if (User.IsInRole(SD.Role_Doctor))
+					{
+						<li class="nav-item">
+							<a class="nav-link text-light" asp-area="Doctor"
+							   asp-controller="Profile" asp-action="GetProfile">
+								<i class="bi bi-person-circle"></i> Profile
+							</a>
+						</li>
+					}
+
+					@if (User.Identity.IsAuthenticated)
+					{
+						<li class="nav-item">
+							<form asp-area="Identity" asp-controller="Account"
+								  asp-action="Logout" method="post" class="d-inline">
+								@Html.AntiForgeryToken()
+								<button type="submit" class="nav-link btn btn-link
+												   text-light p-0">
+									<i class="bi bi-box-arrow-right"></i> Logout
+								</button>
+							</form>
+						</li>
+					}
+				</ul>
+			</div>
+		</div>
+	</nav>
+</header>

@@ -1,0 +1,52 @@
+﻿@model DepartmentVM
+
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">
+        <i class="bi bi-info-circle"></i> Department Details
+    </h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3"><i class="bi bi-tag"></i> Name</dt>
+                <dd class="col-sm-9">@Model.Department.Name</dd>
+
+				<dt class="col-sm-3"><i class="bi bi-info-circle"></i> Description</dt>
+                <dd class="col-sm-9">@Model.Department.Description</dd>
+
+                <dt class="col-sm-3"><i class="bi bi-clock-history"></i> Account Created On</dt>
+                <dd class="col-sm-9">@Model.Department.CreatedAt.ToString("yyyy-MM-dd")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-area="Admin" asp-controller="Department" asp-action="GetAllDepartments"
+           asp-route-searchString="@Model.SearchString"
+           asp-route-currentSort="@Model.CurrentSort"
+           asp-route-currentPage="@Model.CurrentPage"
+           class="btn btn-secondary me-2">
+            <i class="bi bi-arrow-left-circle"></i> Back to List
+        </a>
+        <a asp-area="Admin" asp-controller="Department" asp-action="EditDepartment"
+           asp-route-id="@Model.Department.Id" 
+           asp-route-searchString="@Model.SearchString"
+           asp-route-currentSort="@Model.CurrentSort"
+           asp-route-currentPage="@Model.CurrentPage"
+           class="btn btn-warning me-2">
+            <i class="bi bi-pencil-square"></i> Edit
+        </a>
+        <a asp-area="Admin" asp-controller="Department" asp-action="DeleteDepartment"
+           asp-route-id="@Model.Department.Id" 
+           asp-route-searchString="@Model.SearchString"
+           asp-route-currentSort="@Model.CurrentSort"
+           asp-route-currentPage="@Model.CurrentPage"
+           class="btn btn-danger">
+            <i class="bi bi-trash"></i> Delete
+        </a>
+    </div>
+</div>

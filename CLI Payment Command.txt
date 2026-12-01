@@ -1,0 +1,4 @@
+stripe listen --events checkout.session.completed --forward-to https://localhost:44375/Patient/Appointment/Webhook
+
+stripe listen --events checkout.session.completed --forward-to http://mediconnect3.runasp.net/Patient/Appointment/Webhook
+
