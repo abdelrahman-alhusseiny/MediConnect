@@ -97,7 +97,7 @@ namespace MediConnect.WebUI.Areas.Patient.Controllers
             [FromRoute] int id, [FromQuery] AppointmentVM vm)
         {
             var appointment = await _unitOfWork.Appointment.GetFirstOrDefaultAsync(
-                a => a.Id == id, includeProperties: "Schedule.Clinic.Doctor.Department,Patient");
+                a => a.Id == id, includeProperties: "Schedule.Clinic.Doctor.Department,Patient,Payment");
             if (appointment == null)
             {
                 return NotFound();

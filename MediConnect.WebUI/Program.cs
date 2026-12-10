@@ -221,7 +221,7 @@ namespace MediConnect.WebUI
             // =====================================================
             app.MapControllers();
 
-            //app.MapGet("/", () => Results.Redirect("/swagger"));
+            app.MapGet("/", () => Results.Redirect("/swagger"));
 
             app.Run();
         }

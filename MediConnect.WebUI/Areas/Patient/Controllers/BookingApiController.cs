@@ -132,6 +132,9 @@ namespace MediConnect.WebUI.Areas.Patient.Controllers
                 return NotFound("No reviews found for this doctor.");
             }
 
+            var appUser = await _userManager.GetUserAsync(User);
+            var patient = await _unitOfWork.Patient.GetFirstOrDefaultAsync(p => p.AppUserId == appUser.Id);
+
             var reviewDtos = doctorReviews.Select(r => new GetDoctorReviewsDto
             {
                 PatientImageUrl = !string.IsNullOrEmpty(r.Patient.ImageUrl)
@@ -142,7 +145,8 @@ namespace MediConnect.WebUI.Areas.Patient.Controllers
                 PatientName = r.Patient.FullName,
                 Rating = r.Rating,
                 Comment = r.Comment ?? string.Empty,
-                CreatedAt = r.CreatedAt
+                CreatedAt = r.CreatedAt,
+                IsCurrentPatient = patient != null && r.PatientId == patient.Id
             }).ToList();
 
             return Ok(reviewDtos);

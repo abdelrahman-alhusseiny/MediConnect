@@ -87,7 +87,7 @@ namespace MediConnect.WebUI.Areas.Patient.Controllers
         {
             var appointment = await _unitOfWork.Appointment.GetFirstOrDefaultAsync(
                 a => a.Id == id,
-                includeProperties: "Schedule.Clinic.Doctor.Department,Patient");
+                includeProperties: "Schedule.Clinic.Doctor.Department,Patient,Payment");
 
             if (appointment == null)
             {

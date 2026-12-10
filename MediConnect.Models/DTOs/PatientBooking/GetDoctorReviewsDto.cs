@@ -13,5 +13,6 @@ namespace MediConnect.Models.DTOs.PatientBooking
         public int Rating { get; set; }
         public string Comment { get; set; }
         public DateTime CreatedAt { get; set; }
+        public bool IsCurrentPatient { get; set; }
     }
 }

@@ -88,7 +88,7 @@ namespace MediConnect.WebUI.Areas.Patient.Controllers
         {
             var appointment = await _unitOfWork.Appointment.GetFirstOrDefaultAsync(
                 a => a.Id == id,
-                includeProperties: "Schedule.Clinic.Doctor.Department,Patient");
+                includeProperties: "Schedule.Clinic.Doctor.Department,Patient,Payment");
 
             if (appointment == null)
             {
@@ -422,20 +422,16 @@ namespace MediConnect.WebUI.Areas.Patient.Controllers
 
             try
             {
-                var domain =
-                    $"{Request.Scheme}://{Request.Host}/";
+                //var domain =
+                //    $"{Request.Scheme}://{Request.Host}/";
 
                 var options = new SessionCreateOptions
                 {
                     Mode = "payment",
 
-                    SuccessUrl =
-                        domain +
-                        $"Patient/Appointment/ConfirmPayment/{appointment.Id}",
-
-                    CancelUrl =
-                        domain +
-                        $"Patient/Appointment/GetAppointment/{appointment.Id}",
+                    // Previous Code 
+                    SuccessUrl = $"http://localhost:5173/patient/appointments/{appointment.Id}/payment?payment=success&session_id={{CHECKOUT_SESSION_ID}}",
+                    CancelUrl = $"http://localhost:5173/patient/appointments/{appointment.Id}/payment?payment=cancel",
 
                     CustomerEmail =
                         appointment.Patient?.AppUser?.Email,
